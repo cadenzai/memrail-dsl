@@ -1,0 +1,27 @@
+[package]
+name = "memrail-dsl"
+description = "Reference parser, evaluator, and analyzer for the Memrail trigger DSL"
+readme = "../../README.md"
+keywords = ["memrail", "dsl", "policy", "rules", "evaluator"]
+categories = ["parser-implementations", "compilers"]
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+bigdecimal = "0.4"
+num-bigint = "0.4"
+num-traits = "0.2"
+num-integer = "0.1"
+unicode-normalization = "0.1"
+regex = { version = "1", default-features = false, features = ["std", "unicode", "perf"] }
+fancy-regex = "0.14"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[dev-dependencies]
+serde_json = "1"

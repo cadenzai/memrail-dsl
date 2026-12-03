@@ -1,0 +1,9 @@
+{
+  "description": "v2 cases whose reference outcome depends on the host's MATCHES engine rather than on the language. The reference uses Python's `regex` module with a 20 ms wall-clock timeout; the API server reproduces it exactly by delegating v2 MATCHES to that module. The built-in engine (WASM, Python without a regex callback) is a best-effort approximation and may also differ on `regex`-module-specific syntax not covered by the corpus (see SPEC.md §4).",
+  "cases": [
+    {
+      "expr": "state.user.text MATCHES '^(a|aa)+$'",
+      "reason": "The reference aborts MATCHES after 20 ms of wall-clock time (catastrophic backtracking). The outcome depends on machine speed; linear-time engines return a boolean."
+    }
+  ]
+}

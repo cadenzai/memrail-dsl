@@ -1,0 +1,6 @@
+/target/
+/npm/dist/
+/npm/node_modules/
+/npm/*.tgz
+__pycache__/
+*.so

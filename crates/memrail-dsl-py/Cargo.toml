@@ -1,0 +1,19 @@
+[package]
+name = "memrail-dsl-py"
+description = "Python bindings for the Memrail trigger DSL"
+publish = false
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+
+[lib]
+name = "_native"
+crate-type = ["cdylib"]
+
+[dependencies]
+memrail-dsl = { workspace = true }
+pyo3 = { version = "0.29", features = ["extension-module", "abi3-py39", "num-bigint"] }
+num-bigint = "0.4"
+bigdecimal = "0.4"

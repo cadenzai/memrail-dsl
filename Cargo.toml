@@ -1,0 +1,20 @@
+[workspace]
+resolver = "2"
+members = ["crates/memrail-dsl", "crates/memrail-dsl-py", "crates/memrail-dsl-wasm"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+repository = "https://github.com/cadenzai/memrail-dsl"
+homepage = "https://docs.memrail.com"
+authors = ["Memrail <oss@memrail.com>"]
+rust-version = "1.75"
+
+[workspace.dependencies]
+memrail-dsl = { path = "crates/memrail-dsl", version = "0.1.0" }
+
+[profile.release]
+lto = true
+codegen-units = 1
+opt-level = 3

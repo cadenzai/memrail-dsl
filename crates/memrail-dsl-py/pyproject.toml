@@ -1,0 +1,29 @@
+[build-system]
+requires = ["maturin>=1.7,<2"]
+build-backend = "maturin"
+
+[project]
+name = "memrail-dsl"
+description = "Reference parser, evaluator, and analyzer for the Memrail trigger DSL"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.9"
+authors = [{ name = "Memrail", email = "oss@memrail.com" }]
+keywords = ["memrail", "dsl", "policy", "rules", "decision"]
+classifiers = [
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Rust",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: Implementation :: CPython",
+    "Typing :: Typed",
+]
+dynamic = ["version"]
+
+[project.urls]
+Homepage = "https://docs.memrail.com"
+Repository = "https://github.com/cadenzai/memrail-dsl"
+
+[tool.maturin]
+python-source = "python"
+module-name = "memrail_dsl._native"
+features = ["pyo3/extension-module"]

@@ -1,0 +1,30 @@
+{
+  "name": "@memrail/dsl",
+  "version": "0.1.0",
+  "description": "Reference parser, evaluator, and analyzer for the Memrail trigger DSL (WebAssembly)",
+  "license": "Apache-2.0",
+  "homepage": "https://docs.memrail.com",
+  "repository": { "type": "git", "url": "git+https://github.com/cadenzai/memrail-dsl.git" },
+  "keywords": ["memrail", "dsl", "policy", "rules", "wasm"],
+  "main": "./dist/node/memrail_dsl.js",
+  "types": "./dist/node/memrail_dsl.d.ts",
+  "exports": {
+    ".": {
+      "node": {
+        "types": "./dist/node/memrail_dsl.d.ts",
+        "default": "./dist/node/memrail_dsl.js"
+      },
+      "default": {
+        "types": "./dist/web/memrail_dsl.d.ts",
+        "default": "./dist/web/memrail_dsl.js"
+      }
+    }
+  },
+  "files": ["dist/", "README.md", "LICENSE"],
+  "sideEffects": false,
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "build": "../scripts/build-npm.sh",
+    "test": "node --test test/conformance.test.mjs"
+  }
+}
